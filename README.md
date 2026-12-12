@@ -61,37 +61,63 @@ pip install -r bridge/requirements.txt
 
 ## Install
 
-1. Put this repository somewhere stable, e.g. `%USERPROFILE%\Documents\opencode-live`.
-2. Create `bridge/config.json` from the example (optional, defaults are fine):
+**1. Download and unzip**
 
-   ```powershell
-   Copy-Item bridge\config.example.json bridge\config.json
-   ```
+Grab `opencode-live-v0.1.0.zip` from [Releases](https://github.com/novosaddavid087-ctrl/opencode-live/releases/latest)
+and unzip it somewhere stable, e.g. `%USERPROFILE%\Documents\opencode-live`
+(the folder must contain `plugin\`, `bridge\` and this README).
 
-3. Register the plugin in your **global** `opencode.jsonc`
-   (`%USERPROFILE%\.config\opencode\opencode.jsonc` on Windows):
+**2. Install the Python dependencies**
 
-   ```jsonc
-   {
-     "$schema": "https://opencode.ai/config.json",
-     "plugins": [
-       {
-         "package": "C:/Users/you/Documents/opencode-live/plugin",
-         "options": {
-           "python": "C:/Users/you/AppData/Local/Python/pythoncore-3.15-64/pythonw.exe",
-           "bridge": "C:/Users/you/Documents/opencode-live/bridge/bridge.py"
-         }
-       }
-     ]
-   }
-   ```
+```powershell
+cd $env:USERPROFILE\Documents\opencode-live
+pip install -r bridge\requirements.txt
+```
 
-   `options` is optional. Without it the plugin looks for `pythonw.exe` in the
-   usual `%LOCALAPPDATA%\Python\pythoncore-*` folders and for
-   `%USERPROFILE%\Documents\OpenCodeLive\bridge.py`.
+Note which interpreter you used — the plugin has to spawn *that same* Python:
 
-4. Restart OpenCode Desktop. You should see a **Live** pill in the titlebar and
-   the orb near the bottom-right corner.
+```powershell
+where.exe pythonw
+```
+
+**3. Create the bridge config (optional, defaults are fine)**
+
+```powershell
+Copy-Item bridge\config.example.json bridge\config.json
+```
+
+**4. Register the plugin**
+
+Back up `%USERPROFILE%\.config\opencode\opencode.jsonc`, then add the plugin
+entry (use `/` in paths and your own `pythonw.exe` from step 2):
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "C:/Users/you/Documents/opencode-live/plugin",
+      "options": {
+        "python": "C:/Users/you/AppData/Local/Python/pythoncore-3.15-64/pythonw.exe",
+        "bridge": "C:/Users/you/Documents/opencode-live/bridge/bridge.py"
+      }
+    }
+  ]
+}
+```
+
+> **Set `options` explicitly.** Without it the plugin falls back to
+> `%USERPROFILE%\Documents\OpenCodeLive\bridge.py`, which is *not* where this
+> repository keeps the bridge, so voice would silently not start.
+
+**5. Restart OpenCode Desktop 2.5.1+**
+
+You should see a **Live** pill in the titlebar and the orb near the
+bottom-right corner. Hold **F**, say something, release — the answer is spoken
+back.
+
+If F does nothing, check `bridge/live.log`: after `bridge start` it should say
+`audio deps preloaded` and `hook installed`.
 
 ## Build the plugin
 
