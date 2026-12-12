@@ -1,0 +1,17 @@
+{
+  "talk_key": "F",
+  "hold_ms": 650,
+  "mute_key": "Ctrl+Alt+S",
+  "quit_key": "Ctrl+Alt+Q",
+  "voice": "uk-UA-OstapNeural",
+  "voice_title": "OpenCode Live",
+  "voice_hint": "Відповідай 1–2 короткими реченнями, без markdown і списків — тебе озвучують вголос.",
+  "tts": true,
+  "stt_lang": "uk-UA",
+  "size": 170,
+  "margin_right": 46,
+  "margin_bottom": 80,
+  "poll_running": 0.8,
+  "poll_idle": 2.5,
+  "max_speech_chars": 260
+}
